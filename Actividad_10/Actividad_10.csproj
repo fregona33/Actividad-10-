@@ -19,6 +19,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="TabControl\" />
+      <Folder Include="Models\" />
     </ItemGroup>
 </Project>

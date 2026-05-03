@@ -5,5 +5,13 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Actividad_10.MainWindow"
         Title="Actividad_10">
-    Welcome to Avalonia!
+    <TabControl>
+        <TabItem Header = "Caja">
+            <TextBlock Text = "Aquí irá la caja"/>
+        </TabItem>
+        
+        <TabItem Header = "Administración">
+            <TextBlock Text = "Aquí irá el backoffice"/>
+        </TabItem>
+    </TabControl>    
 </Window>
