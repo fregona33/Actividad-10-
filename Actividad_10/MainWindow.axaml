@@ -30,7 +30,7 @@
                             Foreground="White"
                             FontSize="20"
                             Height="60"
-                            Click="Cobrar_Click"/>
+                            Click="CobrarClick"/>
                     </StackPanel>
                 </Grid>
         </TabItem>
@@ -46,7 +46,7 @@
                 <TextBox x:Name="TxtPrecio" Watermark="Precio"/>
                 
                 <Button Content = "Añadir producto"
-                        Click = "AgregarProducto_Click"/>
+                        Click = "AgregarClick"/>
             </StackPanel>
         </TabItem>
     </TabControl>    
