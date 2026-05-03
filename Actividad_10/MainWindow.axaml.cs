@@ -18,12 +18,38 @@ public partial class MainWindow : Window
         InitializeComponent();
         catalogo = CatalogoService.Cargar();
     }
-    // 1. Event Handler para añadir productos al carrito
+    
+    private void AgregarProducto_Click(object sender, RoutedEventArgs e)
+    {
+        string codigo = TxtCodigo.Text;
+        string nombre = TxtNombre.Text;
+
+        if (!decimal.TryParse(TxtPrecio.Text, out decimal precio))
+        {
+            Console.WriteLine("Precio inválido");
+            return;
+        }
+        catalogo = CatalogoService.Cargar();
+
+        TablaProductos.ItemsSource = catalogo.Values;
+        ListaProductos.ItemsSource = catalogo.Values;
+        
+        var producto = new Producto(codigo, nombre, precio);
+        
+        catalogo[codigo] = producto;
+        
+        CatalogoService.Guardar(catalogo);
+
+        // Actualizar tabla
+        TablaProductos.ItemsSource = null;
+        TablaProductos.ItemsSource = catalogo.Values;
+        
+        TxtCodigo.Text = "";
+        TxtNombre.Text = "";
+        TxtPrecio.Text = "";
+    }
     private void AgregarClick(object sender, RoutedEventArgs e)
     {
-        CatalogoService.Guardar(catalogo);
-        // Simulamos la selección de un producto del catálogo
-        ListaProductos.ItemsSource = catalogo.Values;
         var producto = ListaProductos.SelectedItem as Producto;    
 
         if (producto != null)
@@ -32,31 +58,24 @@ public partial class MainWindow : Window
             ActualizarPantalla();
         }
     }
-    
     private void ActualizarPantalla()
     {
-        // Usamos el método .Sum() de LINQ para calcular el total al instante[cite: 1]
         decimal total = carrito.Sum(p => p.Precio);
-
-        // Actualizamos los controles con los nombres definidos en la Fase 3[cite: 1]
+        
         TextoTotal.Text = $"Total: {total:F2}€";
-
-        // Refrescamos el ListBox del carrito[cite: 1]
+        
         ListaCarrito.ItemsSource = null;
         ListaCarrito.ItemsSource = carrito;
     }
-
-    // 3. Generación del Ticket: StreamWriter y sentencia using[cite: 1]
+    
     private void CobrarClick(object sender, RoutedEventArgs e)
     {
         if (carrito.Count == 0) return;
-
-        // Nombre de archivo con fecha para evitar duplicados[cite: 1]
+        
         string nombreArchivo = $"ticket_{DateTime.Now:yyyyMMdd_HHmmss}.txt";
 
         try
         {
-            // El 'using' garantiza que el archivo se cierre y libere correctamente[cite: 1]
             using (StreamWriter writer = new StreamWriter(nombreArchivo))
             {
                 writer.WriteLine("---------- TICKET TPV ----------");
@@ -69,19 +88,16 @@ public partial class MainWindow : Window
                 }
 
                 writer.WriteLine("--------------------------------");
-                // Usamos LINQ de nuevo para el total final del ticket[cite: 1]
                 writer.WriteLine($"TOTAL: {carrito.Sum(p => p.Precio),18:C}");
                 writer.WriteLine("--------------------------------");
                 writer.WriteLine("   ¡Gracias por su compra!      ");
             }
-
-            // Limpiamos el carrito tras generar el ticket[cite: 1]
+            
             carrito.Clear();
             ActualizarPantalla();
         }
         catch (Exception ex)
         {
-            // Manejo de errores básico para evitar que la app se cierre[cite: 1]
             Console.WriteLine($"Error al cobrar: {ex.Message}");
         } 
     } 

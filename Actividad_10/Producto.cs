@@ -1,3 +1,3 @@
 ﻿namespace Actividad_10;
 
-public record Producto(int Codigo, string Nombre, decimal Precio);
+public record Producto(string Codigo, string Nombre, decimal Precio);
