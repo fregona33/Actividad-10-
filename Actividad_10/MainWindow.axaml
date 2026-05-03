@@ -5,13 +5,49 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Actividad_10.MainWindow"
         Title="Actividad_10">
+    
     <TabControl>
         <TabItem Header = "Caja">
-            <TextBlock Text = "Aquí irá la caja"/>
+            <Grid ColumnDefinitions="2*,3*">
+                
+                <StackPanel>
+                    <TextBlock Text = "Productos" FontSize="18"/>
+                    
+                    <ListBox x:Name = "ListaProductos"></ListBox>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text = "Carrito" FontSize="18"/>
+                    
+                    
+                    <ListBox x:Name = "ListaCarrito" Height="200"/>
+                <TextBlock x:Name = "TextoTotal"
+                           Text = "Total = 0€"
+                           FontSize="24"
+                           FontWeight = "Bold"/>
+                    <Button Content="COBRAR"
+                            Background="Green"
+                            Foreground="White"
+                            FontSize="20"
+                            Height="60"
+                            Click="Cobrar_Click"/>
+                    </StackPanel>
+                </Grid>
         </TabItem>
         
         <TabItem Header = "Administración">
-            <TextBlock Text = "Aquí irá el backoffice"/>
+            <StackPanel>
+                
+                <DataGrid x:Name="TablaProductos" Height="200"/>
+                          
+                
+                <TextBox x:Name="TxtCodigo" Watermark="Codigo"/>
+                <TextBox x:Name="TxtNombre" Watermark="Nombre"/>
+                <TextBox x:Name="TxtPrecio" Watermark="Precio"/>
+                
+                <Button Content = "Añadir producto"
+                        Click = "AgregarProducto_Click"/>
+            </StackPanel>
         </TabItem>
     </TabControl>    
 </Window>

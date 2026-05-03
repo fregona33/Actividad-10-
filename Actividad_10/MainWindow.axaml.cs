@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Actividad_10.Services;
 using Avalonia.Controls;
@@ -13,6 +14,16 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        catalogo = CatalogoService.Cargar();    
+        catalogo = new Dictionary<string, Producto>();   
+    }
+
+    private void Cobrar_Click(object sender, RoutedEventArgs e)
+    {
+        Console.WriteLine("Cobrando...");
+    }
+
+    private void AgregarProducto_Click(object sender, RoutedEventArgs e)
+    {
+        Console.WriteLine("Producto agregado.");
     }
 }
